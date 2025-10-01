@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+    <title>Joe's Hotdogs</title>
+    </head>
+    <body>
+    <h1  style="background-color:rgb(202, 133, 133);"> Welcome to Joe's Hotdogs!</h1>
+    <h2>Your Order:</h2>
+    <p id="order"></p>
+    <script>
+        const dog_price = 4.99;
+        const fries_price = 3.99;
+        const soda_price = 1.79;
+
+        let numDogs = parseInt(prompt("How many hotdogs do you want?"));
+        let numFries = parseInt(prompt("How many fries do you want?"));
+        let numSoda = parseInt(prompt("How many sodas do you want?"));
+
+        function showMoney(amount) {
+            return Math.round(amount * 100) / 100;
+        }
+
+        let costDogs = numDogs * dog_price;
+        let costFries = numFries * fries_price;
+        let costSoda = numSoda * soda_price;
+
+        let subtotal = costDogs + costFries + costSoda;
+
+        let discount = 0;
+        if (subtotal >= 30) {
+            discount = subtotal * 0.10;
+        }
+        let subtotalWithDiscount = subtotal - discount;
+
+        let tax = subtotalWithDiscount * 0.0625;
+        let total = subtotalWithDiscount + tax;
+
+        document.getElementById("order").innerHTML = 
+        "Sodas: " + numSoda + ", Fries: " + numFries + ", Dogs: " 
+        + numDogs + " = $" + showMoney(total) + "<br>Subtotal before discount: $" 
+        + showMoney(subtotal) + "<br>" + "Discount: $" + showMoney(discount) + 
+        "<br>" + "Subtotal after discount: $" + showMoney(subtotalWithDiscount) +
+        "<br>" + "Tax: $" + showMoney(tax) + "<br>" + "Final Total: $" + showMoney(total);
+    </script>
+    </body>
+
+</html>
